@@ -176,6 +176,19 @@
   .panel .checks { margin-top: 20px; }
   .panel.no .checks li::before { width: 10px; height: 0; border-left: 0; border-bottom: 2px solid #9aa3b8; transform: none; top: 25px; }
 
+  /* Instructor */
+  .instructor { display: grid; grid-template-columns: 300px 1fr; gap: 64px; align-items: start; }
+  .portrait { background: var(--navy); color: #fff; border-radius: var(--r); padding: 28px; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: space-between; }
+  .portrait .mono { font-family: var(--serif); font-size: 5.5rem; line-height: 1; letter-spacing: 0.02em; color: #fff; }
+  .portrait .who { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 16px; }
+  .portrait .who b { font-weight: 600; font-size: 1.1rem; }
+  .portrait .who span { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-navy-muted); }
+  .instructor .copy { display: flex; flex-direction: column; gap: 18px; }
+  .instructor .copy > p:not(.label) { color: var(--muted); max-width: 62ch; }
+  .creds-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; margin-top: 14px; }
+  .creds-row div { border-top: 2px solid var(--ink); padding-top: 14px; color: var(--muted); font-size: 0.92rem; }
+  .creds-row b { display: block; color: var(--ink); font-size: 1.05rem; font-weight: 600; margin-bottom: 2px; }
+
   /* Enroll */
   .enroll { display: grid; grid-template-columns: 0.85fr 1.15fr; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--paper); box-shadow: 0 30px 70px -40px rgba(11, 23, 48, .4); }
   .seat { background: var(--navy); color: var(--on-navy); padding: 44px 40px; display: flex; flex-direction: column; gap: 30px; }
@@ -239,7 +252,8 @@
   @media (max-width: 920px) {
     section { padding: 72px 0; }
     .hero { padding-top: 56px; }
-    .hero-grid, .cert-grid, .two, .phase { grid-template-columns: 1fr; gap: 32px; }
+    .hero-grid, .cert-grid, .two, .phase, .instructor { grid-template-columns: 1fr; gap: 32px; }
+    .portrait { max-width: 260px; }
     .enroll, .incl { grid-template-columns: 1fr; }
     .hero-grid { padding-bottom: 56px; }
     .outcomes, .creds { grid-template-columns: 1fr; }
@@ -255,7 +269,8 @@
     .wrap { padding: 0 20px; }
     .rhythm { grid-template-columns: 1fr; }
     .weeks-list li { grid-template-columns: 1fr; gap: 2px; }
-    .payer { grid-template-columns: 1fr; }
+    .payer, .creds-row { grid-template-columns: 1fr; }
+    .creds-row div { margin-bottom: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -267,8 +282,8 @@
 
 <!--
   TO FINISH
-  1. Checkout: set CHECKOUT_URL in the script block at the bottom (a Stripe Payment Link works as is).
-  2. Add an instructor section, a contact email, and Terms and Privacy pages.
+  1. Checkout: set CHECKOUT_URL in the script block at the bottom to your Square payment link.
+  2. Add a contact email, and Terms and Privacy pages.
   3. Everything under "Included in tuition" and "How a week works" is a promise to buyers.
 -->
 
@@ -279,6 +294,7 @@
       <a href="#curriculum">Curriculum</a>
       <a href="#format">Format</a>
       <a href="#certificate">Certificate</a>
+      <a href="#instructor">Instructor</a>
       <a href="#enroll">Tuition</a>
       <a href="#faq">FAQ</a>
       <a class="btn btn-primary" href="#enroll">Enroll</a>
@@ -483,7 +499,7 @@
             <span class="c-name" id="cert-name">Alex Rivera</span>
             <span class="c-body">for completing the 16-week program and passing review of four projects, including a deployed capstone system.</span>
             <div class="c-foot">
-              <span class="c-sig"><b>April 18, 2027</b>Date awarded</span>
+              <span class="c-sig"><b>Owhen Churchill</b>Lead instructor</span>
               <span class="seal" aria-hidden="true">Verified<br>Capstone</span>
               <span class="c-sig"><b>SAI-2027-0142</b>Credential ID</span>
             </div>
@@ -560,7 +576,28 @@
     </div>
   </section>
 
-  <section id="enroll" class="band">
+  <section id="instructor" class="band">
+    <div class="wrap instructor">
+      <div class="portrait" aria-hidden="true">
+        <span class="mono">OC</span>
+        <div class="who"><b>Owhen Churchill</b><span>Lead instructor</span></div>
+      </div>
+      <div class="copy">
+        <p class="label">Your instructor</p>
+        <h2>Taught by an engineer who ships AI for a living.</h2>
+        <p>I'm Owhen Churchill. I have worked as a software engineer for more than eight years, and my work today is building AI products and getting them into production, as a founder and as a consultant to other teams.</p>
+        <p>I have taught and mentored developers throughout that time, and this program is the path I wish I could have handed them: the engineering that makes AI features dependable, in the order you need it, with someone reviewing your code as you go.</p>
+        <p>I teach every live session and review the capstones myself.</p>
+        <div class="creds-row">
+          <div><b>8+ years</b>as a professional software engineer</div>
+          <div><b>AI in production</b>products built and shipped to real users</div>
+          <div><b>Teacher and mentor</b>to working developers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="enroll">
     <div class="wrap">
       <div class="head">
         <p class="label">Enrollment</p>
@@ -635,7 +672,7 @@
     </div>
   </section>
 
-  <section id="faq">
+  <section id="faq" class="band">
     <div class="wrap">
       <div class="head">
         <p class="label">FAQ</p>
@@ -692,8 +729,8 @@
 </footer>
 
 <script>
-  // Paste your checkout link here. A Stripe Payment Link works as is:
-  // the buyer's email is passed along so they don't type it twice.
+  // Paste your Square payment link here (Square Dashboard > Payment Links),
+  // for example "https://square.link/u/XXXXXXXX".
   const CHECKOUT_URL = "";
 
   const form = document.getElementById("enroll-form");
@@ -720,8 +757,7 @@
       statusBox.textContent = "Thanks, " + name.split(" ")[0] + ". Online checkout is being connected and will open here shortly. Nothing has been charged or saved.";
       return;
     }
-    const joiner = CHECKOUT_URL.includes("?") ? "&" : "?";
-    window.location.href = CHECKOUT_URL + joiner + "prefilled_email=" + encodeURIComponent(email);
+    window.location.href = CHECKOUT_URL;
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
